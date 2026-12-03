@@ -32,6 +32,10 @@ Confusion matrix (rows = true, columns = predicted; order: fist, open, rest):
  [  0   0 611]]
 ```
 
+<p align="center">
+  <img src="media/confusion_matrix.png" alt="Confusion matrix on the held-out test set" width="420">
+</p>
+
 Only 11 of 1,800 test windows were misclassified, all between adjacent activation levels (fist→open, open→rest) — never in a direction that would cause an unintended grip.
 
 ## How it works
@@ -76,11 +80,13 @@ Gripper servo <──serial── angle command <── gesture ──> LDA clas
 │   ├── data_collection.py     # Guided collection of labeled feature windows
 │   ├── check.py               # Dataset sanity check (per-gesture MAV stats)
 │   ├── train.py               # Train LDA classifier, report accuracy, save model
+│   ├── evaluate.py            # Reproduce the reported metrics and the confusion matrix figure
 │   └── control.py             # Real-time gesture → gripper control loop
 ├── data/
 │   └── emg_data.csv           # Collected dataset (9,000 labeled windows)
 └── media/
-    └── emg-assembly.jpg       # Assembled gripper
+    ├── emg-assembly.jpg       # Assembled gripper
+    └── confusion_matrix.png   # Test-set confusion matrix (from src/evaluate.py)
 ```
 
 ## Getting started
@@ -102,7 +108,11 @@ pip install -r requirements.txt
    ```bash
    python src/train.py
    ```
-5. **Run the gripper**:
+5. **Reproduce the reported metrics** — prints the test accuracy, per-gesture scores and 5-fold cross-validated accuracy, and saves the confusion matrix figure:
+   ```bash
+   python src/evaluate.py
+   ```
+6. **Run the gripper**:
    ```bash
    python src/control.py
    ```
